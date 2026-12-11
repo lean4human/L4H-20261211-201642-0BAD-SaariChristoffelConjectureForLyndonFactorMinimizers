@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-201642-0BAD-SaariChristoffelConjectureForLyndonFactorMinimizers",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $L(w)$ be the number of distinct Lyndon factors of a finite word $w$. Saari conjectured that for every length $n\\ne 6$, every Lyndon word $w$ of length $n$ with $L(w)\\le L(v)$ for every Lyndon word $v$ of length $n$ is a Christoffel word. The competitors range over finite totally ordered alphabets.",
+          "title": "Saari’s Christoffel conjecture for Lyndon-factor minimizers",
+          "value": "This conjecture asks which words can minimize the number of distinct Lyndon factors at a fixed length. Its proposed classification connects those minimizers to Christoffel words and Sturmian factors."
+        },
+        "zh": {
+          "statement": "记 $L(w)$ 为有限词 $w$ 的互异 Lyndon 因子数。Saari 猜想，对每个长度 $n\\ne 6$，凡是满足下述条件的长度为 $n$ 的 Lyndon 词 $w$ 都是 Christoffel 词，即对每个长度为 $n$ 的 Lyndon 词 $v$，都有 $L(w)\\le L(v)$。比较对象涵盖有限全序字母表上的词。",
+          "title": "Saari 关于 Lyndon 因子数极小词的 Christoffel 猜想",
+          "value": "这条猜想为给定长度下互异 Lyndon 因子数的极小词提出分类，将这些极小词与 Christoffel 词及 Sturmian 因子联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "K. Saari"
+        ],
+        "locator": "Section Five, Conjecture Seven, page eight of Counting Lyndon factors, quoting Saari",
+        "path": "README.md",
+        "prior_credit": "K. Saari proposed the conjecture. Amy Glen, Jamie Simpson, and W. F. Smyth reproduced it and gave a counterexample of length twenty-eight.",
+        "revision": "a3b991f172b97dab8bd65fd84df2247f712edd98",
+        "sha256": "ecd1fd1e46bf7a66e8958097f3ea230f32512f2ce301eb0c3df35008b0ed1b93"
+      },
+      "state": "preparing",
+      "target_digest": "dfcdbc1da291ab45d2ad15fc3e15d4722eabbb9d55fda3e363963c510fd06011"
+    }
+  }
 }
