@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A Lyndon word is nonempty and is strictly smaller in lexicographic order than each of its nontrivial cyclic rotations.",
+      "id": "lyndon-rotations",
+      "lean_fragment": "let isLyndon : {k : ℕ} → List (Fin k) → Prop :=\n    fun {k} word =>\n      word ≠ [] ∧\n        ∀ u v : List (Fin k), u ≠ [] → v ≠ [] →\n          word = u ++ v → word < v ++ u",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A factor is a contiguous word $z$ with $w=uzv$.",
+      "id": "contiguous-factors",
+      "lean_fragment": "let factor : {k n : ℕ} → (Fin n → Fin k) → ℕ → ℕ → List (Fin k) :=\n    fun {_ n} word start len => ((List.finRange n).map word).drop start |>.take len\n  let lyndonOccurrences : {k n : ℕ} → (Fin n → Fin k) → Finset (ℕ × ℕ) :=\n    fun {_ n} word =>\n      (Finset.range n ×ˢ Finset.range (n + 1)).filter fun occurrence =>\n        1 ≤ occurrence.2 ∧ occurrence.1 + occurrence.2 ≤ n ∧\n          isLyndon (factor word occurrence.1 occurrence.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equal factors count once. The count includes single letters and includes the whole word when it is Lyndon.",
+      "id": "distinct-count",
+      "lean_fragment": "let distinctLyndon : {k n : ℕ} → (Fin n → Fin k) → ℕ :=\n    fun {_ _} word =>\n      ((lyndonOccurrences word).image fun occurrence =>\n        factor word occurrence.1 occurrence.2).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Saari conjectured that for every length $n\\ne 6$, every Lyndon word $w$ of length $n$ with $L(w)\\le L(v)$ for every Lyndon word $v$ of length $n$ is a Christoffel word. The competitors range over finite totally ordered alphabets.",
+      "id": "global-minimizers",
+      "lean_fragment": "exact ∀ (n : ℕ), n ≠ 6 →\n    ∀ (k : ℕ) (word : Fin n → Fin k),\n      isLyndon (List.ofFn word) →\n      (∀ (j : ℕ) (other : Fin n → Fin j), isLyndon (List.ofFn other) →\n        distinctLyndon word ≤ distinctLyndon other) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At position $i$, indexed from zero, its letter is $b$ if $\\lfloor(i+1)p/n\\rfloor-\\lfloor ip/n\\rfloor=1$, and $a$ otherwise.",
+      "id": "lower-mechanical-rule",
+      "lean_fragment": "let christoffel : ℕ → (n : ℕ) → Fin n → Fin 2 :=\n    fun p n i => if ((i : ℕ) + 1) * p / n - (i : ℕ) * p / n = 1 then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For length $n\\ge 2$, the Christoffel words that are Lyndon are the lower Christoffel words. On letters $a<b$, such a word has a reduced slope $p/n$ with integers $0<p<n$ and $\\gcd(p,n)=1$.",
+      "id": "christoffel-classification",
+      "lean_fragment": "∃ (p : ℕ) (a b : Fin k), 0 < p ∧ p < n ∧ Nat.Coprime p n ∧ a < b ∧\n          ∀ i : Fin n, word i = (if christoffel p n i = 1 then b else a)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A single letter is the length-one case under the source’s description of Christoffel words as Lyndon factors of Sturmian words.",
+      "id": "singleton",
+      "lean_fragment": "n = 1 ∨",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a3b991f172b97dab8bd65fd84df2247f712edd98",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement compares all Lyndon words of the same length over finite ordered alphabets. It counts equal factors once, includes singletons, and describes longer Christoffel words by successive floor differences at a reduced slope.",
+      "credit": "K. Saari proposed the conjecture in Lyndon words and Fibonacci numbers. Amy Glen, Jamie Simpson, and W. F. Smyth reproduced it in Conjecture Seven of Counting Lyndon factors and gave a counterexample of length twenty-eight.",
+      "motivation": "For each word length, counting distinct Lyndon factors gives an extremal problem. Saari proposed that, apart from length six, every Lyndon word attaining the global minimum has the Christoffel form.",
+      "statement": "Let $L(w)$ be the number of distinct Lyndon factors of a finite word $w$. Saari conjectured that for every length $n\\ne 6$, every Lyndon word $w$ of length $n$ with $L(w)\\le L(v)$ for every Lyndon word $v$ of length $n$ is a Christoffel word. The competitors range over finite totally ordered alphabets.",
+      "title": "Saari’s Christoffel conjecture for Lyndon-factor minimizers"
+    },
+    "zh": {
+      "contribution": "形式化陈述允许比较有限全序字母表上所有同长度的 Lyndon 词。相同因子只计一次，单字母单独处理，较长的 Christoffel 词由既约斜率的相邻向下取整值之差确定。",
+      "credit": "K. Saari 在《Lyndon 词与 Fibonacci 数》中提出这条猜想。Amy Glen、Jamie Simpson 和 W. F. Smyth 在《Lyndon 因子计数》猜想七中转引原述，并给出长度二十八的反例。",
+      "motivation": "固定词长后，互异 Lyndon 因子数给出一个极值问题。Saari 猜想，除长度六外，每个达到全局最小因子数的 Lyndon 词都具有 Christoffel 形式。",
+      "statement": "记 $L(w)$ 为有限词 $w$ 的互异 Lyndon 因子数。Saari 猜想，对每个长度 $n\\ne 6$，凡是满足下述条件的长度为 $n$ 的 Lyndon 词 $w$ 都是 Christoffel 词，即对每个长度为 $n$ 的 Lyndon 词 $v$，都有 $L(w)\\le L(v)$。比较对象涵盖有限全序字母表上的词。",
+      "title": "Saari 关于 Lyndon 因子数极小词的 Christoffel 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-201642-0BAD-SaariChristoffelConjectureForLyndonFactorMinimizers",
+  "review_scope": {
+    "boundary_cases": "The empty word fails the Lyndon predicate, the premise excludes length six, and single letters satisfy the endpoint convention under the Sturmian-factor description.",
+    "correspondence": {
+      "conclusion": "Every minimizer in the stated range is Christoffel. Single letters satisfy the endpoint case. Longer words have the lower Christoffel form on a strictly increasing pair of letters.",
+      "correspondence": "The natural divisions compute the floor increments at a positive reduced slope below one. The block has the prescribed length and larger-letter count, and its phase-zero word is the Lyndon representative.",
+      "definitions": "Pages one and two define factors and Lyndon words. The count takes the finite-set image of qualifying slices. Pages seven and eight identify longer Christoffel Lyndon words by reduced slope.",
+      "hypotheses": "The candidate is Lyndon, its length differs from six, and its distinct factor count is at most that of every Lyndon word of the same length.",
+      "reviewer": "site-review-v77Deh6K17kmUOsRikFdeezdYxmrn-0iNLxy74YfRHI",
+      "scope": "Saari classifies all minimizers. The existence question on page nine is by Glen, Simpson, and Smyth and has a separate Lean4Human record.",
+      "source_statement": "The abstract and Conjecture Seven on page eight reproduce the same universal conditional and attribute it to K. Saari. Reference thirteen gives the original publication details."
+    },
+    "dependencies": "Mathlib primitives define rotations, contiguous factors, distinct counts, and the mechanical word. The frozen definitions are self-contained in the target.",
+    "domains": "The length and the alphabet cardinalities are natural numbers. Ordered finite alphabets are represented by ranks, and the position functions enforce the common length.",
+    "nonvacuity": "Single letters yield minimizers of length one. Every Lyndon word of length two is increasing and has its two letters and the whole word as distinct factors.",
+    "preparer": "site-publication-a3b991f172b97dab8bd65fd84df2247f712edd98",
+    "reviewer": "site-review-v77Deh6K17kmUOsRikFdeezdYxmrn-0iNLxy74YfRHI",
+    "source_sha256": "ecd1fd1e46bf7a66e8958097f3ea230f32512f2ce301eb0c3df35008b0ed1b93",
+    "target_digest": "dfcdbc1da291ab45d2ad15fc3e15d4722eabbb9d55fda3e363963c510fd06011"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "K. Saari"
+    ],
+    "locator": "Section Five, Conjecture Seven, page eight of Counting Lyndon factors, quoting Saari",
+    "path": "README.md",
+    "prior_credit": "K. Saari proposed the conjecture. Amy Glen, Jamie Simpson, and W. F. Smyth reproduced it and gave a counterexample of length twenty-eight.",
+    "revision": "a3b991f172b97dab8bd65fd84df2247f712edd98",
+    "sha256": "ecd1fd1e46bf7a66e8958097f3ea230f32512f2ce301eb0c3df35008b0ed1b93"
+  },
+  "source_digest": "ecd1fd1e46bf7a66e8958097f3ea230f32512f2ce301eb0c3df35008b0ed1b93",
+  "sources": {
+    "README.md": {
+      "sha256": "ecd1fd1e46bf7a66e8958097f3ea230f32512f2ce301eb0c3df35008b0ed1b93"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  let isLyndon : {k : ℕ} → List (Fin k) → Prop :=\n    fun {k} word =>\n      word ≠ [] ∧\n        ∀ u v : List (Fin k), u ≠ [] → v ≠ [] →\n          word = u ++ v → word < v ++ u\n  let factor : {k n : ℕ} → (Fin n → Fin k) → ℕ → ℕ → List (Fin k) :=\n    fun {_ n} word start len => ((List.finRange n).map word).drop start |>.take len\n  let lyndonOccurrences : {k n : ℕ} → (Fin n → Fin k) → Finset (ℕ × ℕ) :=\n    fun {_ n} word =>\n      (Finset.range n ×ˢ Finset.range (n + 1)).filter fun occurrence =>\n        1 ≤ occurrence.2 ∧ occurrence.1 + occurrence.2 ≤ n ∧\n          isLyndon (factor word occurrence.1 occurrence.2)\n  let distinctLyndon : {k n : ℕ} → (Fin n → Fin k) → ℕ :=\n    fun {_ _} word =>\n      ((lyndonOccurrences word).image fun occurrence =>\n        factor word occurrence.1 occurrence.2).card\n  let christoffel : ℕ → (n : ℕ) → Fin n → Fin 2 :=\n    fun p n i => if ((i : ℕ) + 1) * p / n - (i : ℕ) * p / n = 1 then 1 else 0\n  exact ∀ (n : ℕ), n ≠ 6 →\n    ∀ (k : ℕ) (word : Fin n → Fin k),\n      isLyndon (List.ofFn word) →\n      (∀ (j : ℕ) (other : Fin n → Fin j), isLyndon (List.ofFn other) →\n        distinctLyndon word ≤ distinctLyndon other) →\n      n = 1 ∨\n        ∃ (p : ℕ) (a b : Fin k), 0 < p ∧ p < n ∧ Nat.Coprime p n ∧ a < b ∧\n          ∀ i : Fin n, word i = (if christoffel p n i = 1 then b else a)\n",
+    "state": "preparing",
+    "target_digest": "dfcdbc1da291ab45d2ad15fc3e15d4722eabbb9d55fda3e363963c510fd06011"
+  },
+  "target_id": "proposition"
+}
