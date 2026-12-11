@@ -24,6 +24,30 @@
           "value": "这条猜想为给定长度下互异 Lyndon 因子数的极小词提出分类，将这些极小词与 Christoffel 词及 Sturmian 因子联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty word fails the Lyndon predicate, the premise excludes length six, and single letters satisfy the endpoint convention under the Sturmian-factor description.",
+        "correspondence": {
+          "conclusion": "Every minimizer in the stated range is Christoffel. Single letters satisfy the endpoint case. Longer words have the lower Christoffel form on a strictly increasing pair of letters.",
+          "correspondence": "The natural divisions compute the floor increments at a positive reduced slope below one. The block has the prescribed length and larger-letter count, and its phase-zero word is the Lyndon representative.",
+          "definitions": "Pages one and two define factors and Lyndon words. The count takes the finite-set image of qualifying slices. Pages seven and eight identify longer Christoffel Lyndon words by reduced slope.",
+          "hypotheses": "The candidate is Lyndon, its length differs from six, and its distinct factor count is at most that of every Lyndon word of the same length.",
+          "reviewer": "site-review-v77Deh6K17kmUOsRikFdeezdYxmrn-0iNLxy74YfRHI",
+          "scope": "Saari classifies all minimizers. The existence question on page nine is by Glen, Simpson, and Smyth and has a separate Lean4Human record.",
+          "source_statement": "The abstract and Conjecture Seven on page eight reproduce the same universal conditional and attribute it to K. Saari. Reference thirteen gives the original publication details."
+        },
+        "dependencies": "Mathlib primitives define rotations, contiguous factors, distinct counts, and the mechanical word. The frozen definitions are self-contained in the target.",
+        "domains": "The length and the alphabet cardinalities are natural numbers. Ordered finite alphabets are represented by ranks, and the position functions enforce the common length.",
+        "evidence": {
+          "audit_sha256": "f3c5600f057d5b9f7217c5eed5e3b4d2305ded29bc248be4f857ecf4ba5011a9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7e160f7fe4abbf89cd4a93eae40aaefe23a6f5cfb10bd7a1346637a1a3b10085"
+        },
+        "nonvacuity": "Single letters yield minimizers of length one. Every Lyndon word of length two is increasing and has its two letters and the whole word as distinct factors.",
+        "preparer": "site-publication-a3b991f172b97dab8bd65fd84df2247f712edd98",
+        "reviewer": "site-review-v77Deh6K17kmUOsRikFdeezdYxmrn-0iNLxy74YfRHI",
+        "source_sha256": "ecd1fd1e46bf7a66e8958097f3ea230f32512f2ce301eb0c3df35008b0ed1b93",
+        "target_digest": "dfcdbc1da291ab45d2ad15fc3e15d4722eabbb9d55fda3e363963c510fd06011"
+      },
       "source": {
         "authors": [
           "K. Saari"
@@ -34,7 +58,7 @@
         "revision": "a3b991f172b97dab8bd65fd84df2247f712edd98",
         "sha256": "ecd1fd1e46bf7a66e8958097f3ea230f32512f2ce301eb0c3df35008b0ed1b93"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "dfcdbc1da291ab45d2ad15fc3e15d4722eabbb9d55fda3e363963c510fd06011"
     }
   }
