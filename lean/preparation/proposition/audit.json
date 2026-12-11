@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A single letter has no internal cut. The explicit nonemptiness condition excludes the empty word.",
+      "clause": "lyndon-rotations",
+      "conclusion": "Strictness also excludes powers of shorter words, since an internal cut between copies yields an equal rotation.",
+      "definitions": "A Lyndon word is a nonempty list of ordered letters strictly lexicographically below every rotation obtained by switching the pieces.",
+      "dependencies": "The predicate uses lexicographic list order induced by the order on letters and uses list concatenation.",
+      "hypotheses": "Both pieces are nonempty and concatenate to the original list before the strict comparison is required.",
+      "nonvacuity": "The increasing concatenation of two different letters has one internal cut and is strictly below its rotation.",
+      "quantifiers": "The test considers every cut of the word into two nonempty pieces, as on page two.",
+      "scope_and_credit": "The frozen predicate follows the equivalent rotation definition on page two of Glen, Simpson, and Smyth.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero start allows prefixes and a final endpoint allows suffixes. Together they allow the whole word.",
+      "clause": "contiguous-factors",
+      "conclusion": "Every nonempty Lyndon factor has a listed occurrence, and each listed occurrence yields a Lyndon factor.",
+      "definitions": "Dropping the initial letters and taking the stated length selects the middle piece of the contiguous decomposition on page one.",
+      "dependencies": "The enumeration uses the ordered list of letters, list drop and take, and the frozen Lyndon predicate.",
+      "hypotheses": "The endpoint must fit within the word. The resulting slice must satisfy the Lyndon predicate.",
+      "nonvacuity": "Every letter position supplies a factor of length one, and every Lyndon word supplies its own full-length occurrence.",
+      "quantifiers": "The enumeration runs over every starting position and every positive length that fits in the word.",
+      "scope_and_credit": "Page one defines a factor by a contiguous decomposition. Empty middle pieces contribute nothing to the Lyndon count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-letter word has one Lyndon factor. The whole word contributes once when it passes the Lyndon test.",
+      "clause": "distinct-count",
+      "conclusion": "The cardinality is the number of distinct Lyndon factors used in the comparison of equal-length words.",
+      "definitions": "A finite-set image identifies equal lists even when they arise from separate positions.",
+      "dependencies": "The finite-set image uses equality of lists over the ordered alphabet and forgets the positions of occurrences.",
+      "hypotheses": "The occurrence set has checked positive length, endpoint bounds, and the Lyndon property of every slice.",
+      "nonvacuity": "When a smaller letter occurs twice followed by a larger letter, that smaller letter contributes one distinct factor.",
+      "quantifiers": "The count covers every admissible occurrence and counts each resulting sequence of letters once.",
+      "scope_and_credit": "Page eight specifies distinct factors. The proof of Theorem Eight explicitly counts the letters and the whole word.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length six is expressly excluded, length zero fails the Lyndon test, and length one satisfies the singleton convention.",
+      "clause": "global-minimizers",
+      "conclusion": "Every candidate satisfying the hypotheses must be Christoffel, with the singleton case made explicit in the consequent.",
+      "definitions": "Functions from finite position sets to finite ordered alphabets encode words, whose ordered lists feed the Lyndon test and distinct-factor count.",
+      "dependencies": "Finite total orders can be represented by ordered ranks. This preserves lexicographic comparisons and equality of factors.",
+      "hypotheses": "The candidate is Lyndon and its count is at most that of every Lyndon competitor of the same length. Equality permits ties.",
+      "nonvacuity": "The increasing two-letter word attains the minimum at length two. Every Lyndon word of length two has its two different letters and itself as factors.",
+      "quantifiers": "Every natural length except six, every finite alphabet size, and every Lyndon word of that length are considered. Competitors have independent alphabet sizes.",
+      "scope_and_credit": "Page eight attributes the universal conjecture to Saari. Page nine records the independently authored existence question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first position the increment is zero, and at the last position it is one for an admissible slope.",
+      "clause": "lower-mechanical-rule",
+      "conclusion": "An increase by one chooses the larger letter. The other positions take the smaller letter in the lower mechanical word.",
+      "definitions": "Natural-number division by the positive length computes floors, and the successive quotients increase by zero or one.",
+      "dependencies": "The rule uses the lower mechanical convention on page six with a reduced rational slope for the finite block.",
+      "hypotheses": "The long-word branch imposes a positive numerator below the length, relative primality, and a strict order on the two letters.",
+      "nonvacuity": "The example of slope two fifths on page eight yields the letters a, a, b, a, b under this rule.",
+      "quantifiers": "The rule determines every position from zero up to one less than the length for the chosen slope and ordered letters.",
+      "scope_and_credit": "The finite block realizes the Christoffel word beginning with the smaller letter in the characterization on pages seven and eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequalities require length at least two and exclude slopes zero and one. At length two the slope is one half.",
+      "clause": "christoffel-classification",
+      "conclusion": "Positionwise equality says that the candidate itself is the lower Christoffel word on the chosen ordered letters.",
+      "definitions": "Page eight identifies the Christoffel word of reduced slope as the unique Sturmian Lyndon word of denominator length and numerator count of the larger letter.",
+      "dependencies": "A sufficiently small upward irrational perturbation preserves the finitely many floors and realizes the block in a Sturmian word. Coprimality makes the phase-zero rotation strictly first.",
+      "hypotheses": "The numerator is strictly between zero and the length and coprime to it. Both letters belong to the candidate alphabet in increasing order.",
+      "nonvacuity": "Length two admits the increasing two-letter word with numerator one.",
+      "quantifiers": "For each qualifying word of length at least two, there must exist one numerator and two increasing letters with agreement at every position.",
+      "scope_and_credit": "Ordered relabeling transports the binary description on pages seven and eight to the letters actually used by the candidate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length zero fails the Lyndon test. Length one cannot meet the strict numerator bounds of the reduced-slope construction.",
+      "clause": "singleton",
+      "conclusion": "The first disjunct handles the singleton case directly. The reduced-slope construction supplies the case of longer words.",
+      "definitions": "The abstract describes Christoffel words as Lyndon factors of Sturmian words, and a letter is itself a Lyndon factor of a Sturmian word.",
+      "dependencies": "The type of positions fixes the length and the frozen rotation predicate recognizes the single letter.",
+      "hypotheses": "The global comparison applies at length one, and the existence of a candidate means its alphabet contains its one letter.",
+      "nonvacuity": "A one-letter alphabet supplies a length-one word, and each length-one competitor has one distinct Lyndon factor.",
+      "quantifiers": "Every word of length one that meets the Lyndon and minimum conditions qualifies through the first disjunct.",
+      "scope_and_credit": "The abstract and the treatment of letters as Lyndon factors in Section Five support the singleton convention.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7e160f7fe4abbf89cd4a93eae40aaefe23a6f5cfb10bd7a1346637a1a3b10085",
+  "repository": "lean4human/L4H-20261211-201642-0BAD-SaariChristoffelConjectureForLyndonFactorMinimizers",
+  "reviewer_operation": "site-review-v77Deh6K17kmUOsRikFdeezdYxmrn-0iNLxy74YfRHI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Conjecture Seven on page eight reproduces Saari’s statement and names the original publication through reference thirteen on page ten. Both portal languages and the frozen manuscript preserve the global comparison at fixed length, ties between minimizers, the exception at six, and the conclusion for every minimizer. The target implements the factor and rotation definitions on pages one and two and the ordered lower Christoffel description on pages six through eight. The counterexample immediately following the conjecture fixes the disproof direction for the original positive statement.",
+  "source_digest": "ecd1fd1e46bf7a66e8958097f3ea230f32512f2ce301eb0c3df35008b0ed1b93",
+  "target_id": "proposition"
+}
